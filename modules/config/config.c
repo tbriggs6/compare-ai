@@ -272,8 +272,11 @@ uint32_t config_get_maxfailures ()
 
 void config_set_maxfailures (uint32_t max)
 {
+	                                                                        
 	if (max < 10)
 		max = 10;
+	if (max > 10000)
+		max = 10000;
 
 	config.max_failures = max;
 }
@@ -285,9 +288,16 @@ uint32_t config_get_retry_interval ()
 
 void config_set_retry_interval (uint32_t seconds)
 {
-	config.retry_interval = (seconds < 5) ? 5 :
-			(seconds > 30) ? 30 :
-					seconds;
+	                                                         
+	if (seconds < 5) {
+		LOG_DBG("Retry interval %u too small, setting to minimum 5 seconds\n", (unsigned int)seconds);
+		seconds = 5;
+	}
+	if (seconds > 30) {
+		LOG_DBG("Retry interval %u too large, setting to maximum 30 seconds\n", (unsigned int)seconds);
+		seconds = 30;
+	}
+	config.retry_interval = seconds;
 }
 
 void config_clear_calbration_changed( )
@@ -307,8 +317,11 @@ int config_did_calibration_change( )
 
 void config_set_calibration (int cal_num, uint16_t value)
 {
-	if ((cal_num < 0) || (cal_num >= 16))
+	                                                                          
+	if ((cal_num < 0) || (cal_num >= 8)) {
+		LOG_ERR("Set calibration: Invalid index %d (must be 0-7)\n", cal_num);
 		return;
+	}
 
 	LOG_DBG("Set calibration: %d = %u\n", cal_num, (unsigned int) value);
 	config.local_calibration[cal_num] = value;
@@ -317,8 +330,11 @@ void config_set_calibration (int cal_num, uint16_t value)
 
 uint16_t config_get_calibration (int cal_num)
 {
-	if ((cal_num < 0) || (cal_num >= 16))
+	                                                                          
+	if ((cal_num < 0) || (cal_num >= 8)) {
+		LOG_ERR("Get calibration: Invalid index %d (must be 0-7)\n", cal_num);
 		return 0xffff;
+	}
 
 	return config.local_calibration[cal_num];
 }
