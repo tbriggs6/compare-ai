@@ -1,0 +1,26 @@
+                                                  
+                                                    
+
+manifest:
+  version: "0.15"
+
+                      
+  remotes:
+    - name: zephyrproject-rtos
+      url-base: https://github.com/zephyrproject-rtos
+    
+    - name: ti
+      url-base: https://github.com/TexasInstruments
+
+                       
+  projects:
+                            
+    - name: zephyr
+      remote: zephyrproject-rtos
+      revision: main
+      import: true
+
+                          
+  self:
+    path: app
+    west-commands: scripts/west-commands.yml
