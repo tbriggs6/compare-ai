@@ -241,7 +241,7 @@ static PT_THREAD(cmd_skipcal(struct pt *pt, shell_output_func output, char *args
 
 	SHELL_OUTPUT(output,"Clearing calibration request.\n");
 
-	config_clear_calbration_changed();
+	config_clear_calibration_changed();
 
 	PT_END(pt);
 }

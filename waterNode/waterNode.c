@@ -193,7 +193,8 @@ PROCESS_THREAD(send_cal_proc, ev, data)
 
 
 		message.si7210_gain = scal.config_range;
-		message.si7210_offset = scal.config_range;
+		                                                                                  
+		message.si7210_offset = 0;
 
 
 
@@ -231,7 +232,7 @@ PROCESS_THREAD(send_cal_proc, ev, data)
 				LOG_INFO("calibration data sent OK\n");
 
 				failure_counter = 0;
-				config_clear_calbration_changed( );
+				config_clear_calibration_changed( );
 				rc = true;
 			}
 			// calibration did not send
@@ -455,7 +456,7 @@ PROCESS_THREAD(send_data_proc, ev, data)
 				LOG_INFO("sensor data sent OK\n");
 				failure_counter = 0;
 				rc = true;
-				config_clear_calbration_changed( );
+				config_clear_calibration_changed( );
 			}
 			// calibration did not send
 			else {
@@ -568,7 +569,7 @@ PROCESS_THREAD(sensor_process, ev, data)
 					green = 0;
 					red = 1;
 				}
-				config_clear_calbration_changed();
+				config_clear_calibration_changed();
 			}
 			else {
 				process_start(&send_data_proc, (void *) result);
