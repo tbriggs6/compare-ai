@@ -290,7 +290,7 @@ void config_set_retry_interval (uint32_t seconds)
 					seconds;
 }
 
-void config_clear_calbration_changed( )
+void config_clear_calibration_changed( )
 {
 	calibration_changed = 0;
 }
@@ -307,7 +307,7 @@ int config_did_calibration_change( )
 
 void config_set_calibration (int cal_num, uint16_t value)
 {
-	if ((cal_num < 0) || (cal_num >= 16))
+	if ((cal_num < 0) || (cal_num >= 8))
 		return;
 
 	LOG_DBG("Set calibration: %d = %u\n", cal_num, (unsigned int) value);
@@ -317,7 +317,7 @@ void config_set_calibration (int cal_num, uint16_t value)
 
 uint16_t config_get_calibration (int cal_num)
 {
-	if ((cal_num < 0) || (cal_num >= 16))
+	if ((cal_num < 0) || (cal_num >= 8))
 		return 0xffff;
 
 	return config.local_calibration[cal_num];

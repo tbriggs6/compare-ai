@@ -92,8 +92,8 @@ static void command_handle_set(const command_set_t *const req, command_ret_t *re
 			LOG_INFO("Set CONFIG_CAL%d...%d\n", id + 1, (int) req->value.intval);
 
 			config_set_calibration(id, (uint16_t) req->value.intval);
-			ret->value.uivalue = config_get_retry_interval();
-			ret->valid = (ret->value.uivalue == req->value.intval) ? 1 : 0;
+			ret->value.uivalue = config_get_calibration(id);
+			ret->valid = (ret->value.uivalue == (uint32_t)req->value.intval) ? 1 : 0;
 			ret->length = 4;
 
 			break;
@@ -105,7 +105,7 @@ static void command_handle_set(const command_set_t *const req, command_ret_t *re
 		break;
 	}
 
-	*num_bytes = ret->length;
+	*num_bytes = sizeof(command_ret_t);
 
 }
 
@@ -241,6 +241,11 @@ static void command_handle_get(const command_set_t *const req, command_ret_t *re
 int command_handler(const uint8_t *inputdata, int inputlength, uint8_t *outputdata, int *maxoutputlen)
 {
 	int i;
+	if (inputlength < (int)sizeof(command_set_t)) {
+		LOG_ERR("Input too short: %d < %u\n", inputlength, (unsigned)sizeof(command_set_t));
+		*maxoutputlen = 0;
+		return 0;
+	}
 	LOG_DBG("HANDLER INPUT: (%d) ", inputlength);
 	for (i = 0; i < inputlength; i++)
 		LOG_DBG_("%-2.2x ", inputdata[i]);
