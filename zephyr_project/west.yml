@@ -1,0 +1,26 @@
+# West manifest for sensor firmware Zephyr project
+# This file defines the Zephyr base and dependencies
+
+manifest:
+  version: "0.15"
+
+  # Remote definitions
+  remotes:
+    - name: zephyrproject-rtos
+      url-base: https://github.com/zephyrproject-rtos
+    
+    - name: ti
+      url-base: https://github.com/TexasInstruments
+
+  # Project definitions
+  projects:
+    # Zephyr main repository
+    - name: zephyr
+      remote: zephyrproject-rtos
+      revision: main
+      import: true
+
+  # Self (this repository)
+  self:
+    path: app
+    west-commands: scripts/west-commands.yml
