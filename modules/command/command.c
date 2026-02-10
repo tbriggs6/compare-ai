@@ -89,19 +89,17 @@ static void command_handle_set(const command_set_t *const req, command_ret_t *re
 	case CONFIG_CAL7:
 	case CONFIG_CAL8:
 			id = (req->token - CONFIG_CAL1);
-			LOG_INFO("Set CONFIG_CAL%d...%d\n", id + 1, (int) req->value.intval);
-
-			config_set_calibration(id, (uint16_t) req->value.intval);
-			ret->value.uivalue = config_get_retry_interval();
-			ret->valid = (ret->value.uivalue == req->value.intval) ? 1 : 0;
+		/* P1 BOUNDS CHECK: Ensure calibration index is within valid range [0-7] */
+		if (id < 0 || id >= 8) {
+			LOG_ERR("Set CONFIG_CAL: Invalid index %d\n", id);
+			ret->valid = 0;
 			ret->length = 4;
-
 			break;
+		}
+		LOG_INFO("Set CONFIG_CAL%d...%d\n", id + 1, (int) req->value.intval);
 
-
-	default:
-		LOG_ERR("Command %X does not match any known commands.\n", req->token);
-		ret->valid = 0;
+		config_set_calibration(id, (uint16_t) req->value.intval);
+		ret->value.uivalue = config_get_calibration(id);
 		break;
 	}
 
@@ -173,15 +171,13 @@ static void command_handle_get(const command_set_t *const req, command_ret_t *re
 		case CONFIG_CAL7:
 		case CONFIG_CAL8:
 			idx = req->token - CONFIG_CAL1;
-			LOG_INFO("Get CONFIG_CAL%d...\n", idx);
-					ret->value.uivalue = config_get_calibration(idx);
-					ret->length += sizeof(ret->value.uivalue);
-					break;
-
-	case CONFIG_ENERGEST_CPU:
-		LOG_INFO("Get CONFIG_ENERGEST_CPU...\n");
-
-		value = energest_type_time(ENERGEST_TYPE_CPU);
+		/* P1 BOUNDS CHECK: Ensure calibration index is within valid range [0-7] */
+		if (idx < 0 || idx >= 8) {
+			LOG_ERR("Get CONFIG_CAL: Invalid index %d\n", idx);
+			ret->valid = 0;
+			ret->length = 0;
+			break;
+		}
 		value = value / (float) ENERGEST_GET_TOTAL_TIME();
 		ret->value.uivalue = (int)(value * 100.0);
 
@@ -245,6 +241,12 @@ int command_handler(const uint8_t *inputdata, int inputlength, uint8_t *outputda
 	for (i = 0; i < inputlength; i++)
 		LOG_DBG_("%-2.2x ", inputdata[i]);
 	LOG_DBG_("\n");
+
+	/* P0 SECURITY FIX: Validate input length before casting to prevent buffer overflow */
+	if (inputlength < sizeof(command_set_t)) {
+		LOG_ERR("Error - input buffer too small. Expected %u bytes, got %d\n", (unsigned int)sizeof(command_set_t), inputlength);
+		return 0;
+	}
 
 	const command_set_t *req = (const command_set_t *) inputdata;
 	command_ret_t *response = (command_ret_t *) outputdata;
