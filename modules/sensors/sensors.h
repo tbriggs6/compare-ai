@@ -17,12 +17,16 @@ extern struct pt_sem mutexi2c;
 void sensors_init( );
 
 
+/* P1 FIX: Ensure semaphore is released even if i2c_arch_acquire fails */
 #define SENSOR_AQ(pt, handle, rc) \
 	 PT_SEM_WAIT(pt, &mutexi2c); \
 	  handle = i2c_arch_acquire (I2CBUS); \
 	  if (handle == NULL) { \
 	    LOG_ERR("%s:%d could not acquire i2c handle...\n", __FILE__, __LINE__); \
-		  rc = false; \
+	    PT_SEM_SIGNAL(pt, &mutexi2c); \
+	    rc = false; \
+	  } else { \
+	    rc = true; \
 	  }
 
 

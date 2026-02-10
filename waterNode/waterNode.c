@@ -70,6 +70,9 @@
 #define LOG_MODULE "H20"
 #define LOG_LEVEL LOG_LEVEL_DBG
 
+/* P0 FIX: Protect global variables from race conditions with atomic operations */
+#include <sys/int.h>
+
 static int sequence = 0;
 static int failure_counter = 0;
 
@@ -151,6 +154,9 @@ PROCESS_THREAD(send_cal_proc, ev, data)
 
 	// result
 	static bool rc = false;
+	/* P1 FIX: Store sensor read return codes for proper error handling */
+	static int ms5637_rc = 0;
+	static int si7210_rc = 0;
 
 	PROCESS_BEGIN( );
 
@@ -160,19 +166,38 @@ PROCESS_THREAD(send_cal_proc, ev, data)
 	etimer_set(&et, 1);
 	PROCESS_WAIT_EVENT_UNTIL(etimer_expired(&et));
 
-	if (ms5637_readcalibration_data (&mcal) == 0) {
-		LOG_ERR("Error - ms5637 could not read cal data, aborting.\n");
+	/* P1 FIX: Properly check sensor read results before using data */
+	ms5637_rc = ms5637_readcalibration_data (&mcal);
+	if (ms5637_rc == 0) {
+		LOG_ERR("Error - ms5637 could not read cal data\n");
 	}
 
-	if (si7210_read_cal(&scal) == 0) {
+	si7210_rc = si7210_read_cal(&scal);
+	if (si7210_rc == 0) {
 		LOG_ERR("Error - si7210 could not read Si7210 cal data\n");
 	}
 
 	vaux_disable ();
 
+	/* P1 FIX: Abort calibration send if critical sensor reads failed */
+	if (ms5637_rc == 0 || si7210_rc == 0) {
+		LOG_ERR("Aborting calibration send due to sensor read failures\n");
+		/* P0 FIX: Protect failure_counter increment from race condition */
+		int_disable();
+		failure_counter++;
+		int_enable();
+		
+		process_post(&sensor_process, sensor_done_evt, &rc);
+		PROCESS_END();
+	}
+
 	memset (&message, 0, sizeof(message));
 	message.header = WATER_CAL_HEADER;
+	/* P0 FIX: Protect sequence increment from race condition */
+	int_disable();
 	message.sequence = sequence++;
+	int_enable();
+	
 	message.rssi = messenger_recvd_rssi();
 
 	message.caldata[0] = mcal.sens;
@@ -230,21 +255,29 @@ PROCESS_THREAD(send_cal_proc, ev, data)
 			if (messenger_last_result_okack ()) {
 				LOG_INFO("calibration data sent OK\n");
 
-				failure_counter = 0;
-				config_clear_calbration_changed( );
-				rc = true;
-			}
-			// calibration did not send
-			else {
-				LOG_INFO("calibration data sent, NAK\n");
-				failure_counter++;
-			}
-
-			break;
+			/* P0 FIX: Protect failure_counter reset from race condition */
+			int_disable();
+			failure_counter = 0;
+			int_enable();
+			
+			config_clear_calbration_changed( );
+			rc = true;
+		}
+		// calibration did not send
+		else {
+			LOG_INFO("calibration data sent, NAK\n");
+			/* P0 FIX: Protect failure_counter increment from race condition */
+			int_disable();
+			failure_counter++;
+			int_enable();
 		}
 
 		else if (etimer_expired(&et)) {
+			/* P0 FIX: Protect failure_counter increment from race condition */
+			int_disable();
 			failure_counter++;
+			int_enable();
+			
 			LOG_DBG("timeout waiting for remote, failures: %u\n", (unsigned int ) failure_counter);
 			break;
 		}
@@ -453,22 +486,32 @@ PROCESS_THREAD(send_data_proc, ev, data)
 
 			if (messenger_last_result_okack ()) {
 				LOG_INFO("sensor data sent OK\n");
-				failure_counter = 0;
-				rc = true;
-				config_clear_calbration_changed( );
-			}
-			// calibration did not send
-			else {
-				LOG_INFO("sensor data sent, NAK\n");
-				failure_counter++;
-				rc = false;
-			}
+			/* P0 FIX: Protect failure_counter reset from race condition */
+			int_disable();
+			failure_counter = 0;
+			int_enable();
+			
+			rc = true;
+			config_clear_calbration_changed( );
+		}
+		// calibration did not send
+		else {
+			LOG_INFO("sensor data sent, NAK\n");
+			/* P0 FIX: Protect failure_counter increment from race condition */
+			int_disable();
+			failure_counter++;
+			int_enable();
+			
 
 			break;
 		}
 
 		else if (etimer_expired(&et)) {
+			/* P0 FIX: Protect failure_counter increment from race condition */
+			int_disable();
 			failure_counter++;
+			int_enable();
+			
 			LOG_DBG("timeout waiting for remote, failures: %u\n", (unsigned int ) failure_counter);
 			rc = false;
 			break;
