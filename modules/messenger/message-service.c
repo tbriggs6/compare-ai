@@ -106,9 +106,6 @@ void messenger_remove_handler(handler_t handler)
 {
 	struct listener *curr;
 
-	if (list_length(handlers_list) >= MAX_HANDLERS)
-		return;
-
 	for (curr = list_head(handlers_list); curr != NULL; curr = list_item_next(curr))
 	{
 		if (curr->handler == handler)
@@ -137,6 +134,9 @@ static int message_recv_bytes(struct tcp_socket *s, void *ptr,
 {
     LOG_DBG("Rcvd %d bytes\n", inputdatalen);
 
+    if (inputdatalen < 4) {
+        return 0;
+    }
     uint32_t *header = (uint32_t *) inputptr;
     struct listener *curr;
     for (curr = list_head(handlers_list); curr != NULL; curr = list_item_next(curr))

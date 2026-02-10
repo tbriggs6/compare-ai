@@ -125,7 +125,7 @@ PROCESS_THREAD(tcs3472_proc,ev, data)
 	while (done == 0) {
 
 		etimer_set(&timer, CLOCK_TIME_MS(3));
-		PROCESS_WAIT_EVENT_UNTIL(etimer_expiration_time(&timer));
+		PROCESS_WAIT_EVENT_UNTIL(etimer_expired(&timer));
 
 		count = count - 1;
 		bytes_out[0] = 0xa0 | 0x13;
