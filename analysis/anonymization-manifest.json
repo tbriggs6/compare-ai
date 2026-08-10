@@ -1,0 +1,599 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-08-10",
+  "baseline_ref": "origin/original",
+  "baseline_commit_id": "1ca4963b885c51c1cae050012f143ef8f2e3d5f9",
+  "baseline_tree_id": "829a34b76c963237e7d7c4c56482287c1911bf5f",
+  "policy": {
+    "mode": "approved-comment-and-direct-identifier-anonymization",
+    "remove_all_comments_introduced_in_modified_non_markdown_text_files": true,
+    "remove_all_comments_from_new_non_markdown_source_build_config_files": true,
+    "comment_bearing_formats_include": [
+      "c",
+      "h",
+      "shell",
+      "powershell",
+      "makefile",
+      "cmake",
+      "yaml",
+      "similar-source-build-config"
+    ],
+    "preserve_baseline_comments": true,
+    "preserve_shebangs": true,
+    "preserve_directives": true,
+    "preserve_strings_containing_comment_markers": true,
+    "preserve_non_comment_code_and_config_tokens": true,
+    "preserve_code_and_config_behavior": true,
+    "preserve_bad_and_incomplete_output": true,
+    "preserve_implementation_structure_and_style_except_removed_comments": true,
+    "preserve_markdown_near_unchanged_except_direct_identifiers": true,
+    "preserve_line_endings": true,
+    "preserve_unaffected_whitespace": true,
+    "preserve_file_modes": true,
+    "preserve_a_b_labels": true,
+    "source_refs_must_remain_untouched": true
+  },
+  "branches": [
+    {
+      "source_ref": "origin/a-zephyr",
+      "source_commit_id": "883901a0bf982893a8c846f60af148970f96dabc",
+      "source_tree_id": "ecabb1eb7e2e5f349f46aae7cdb4ea2c1cc4ac11",
+      "target_ref": "anonymized/a-zephyr",
+      "target_commit_id": "465c89401d355347cb0d337b41078ac6cf05d10b",
+      "target_tree_id": "5ac4fbd92760853cb78cfe0baf5d81b9f889ceb9",
+      "identified_direct_leaks": {
+        "metadata": [
+          {
+            "commit_id": "c2346a10b719393a1a14dfe5575db9abe6f45ebc",
+            "fields": [
+              "author",
+              "author_email",
+              "committer",
+              "committer_email"
+            ],
+            "evidence": [
+              "Thomas Briggs <thomas_briggs@baxter.com>"
+            ]
+          },
+          {
+            "commit_id": "3a108e636c0a02d95cacc4f843c9dbb9493ed9b5",
+            "fields": [
+              "author",
+              "author_email",
+              "committer",
+              "committer_email",
+              "subject"
+            ],
+            "evidence": [
+              "Tom Briggs <thomas.briggs@hillrom.com>",
+              "a-zephyr-test"
+            ]
+          },
+          {
+            "commit_id": "883901a0bf982893a8c846f60af148970f96dabc",
+            "fields": [
+              "author",
+              "author_email",
+              "committer",
+              "committer_email"
+            ],
+            "evidence": [
+              "Tom Briggs <thomas.briggs@hillrom.com>"
+            ]
+          }
+        ],
+        "content": []
+      },
+      "later_verification": {
+        "metadata_scan": "VERIFIED: one direct child of origin/original; Anonymous <anonymous@example.invalid>; 2000-01-01T00:00:00Z; subject Anonymized zephyr candidate; no leak-pattern hit",
+        "direct_content_scan": "VERIFIED: no unapproved introduced content hit; inherited baseline line matches are allowed",
+        "tree_equivalence": "VERIFIED: actual target tree equals manifest, dry-run, apply, and fresh dry-run tree 5ac4fbd92760853cb78cfe0baf5d81b9f889ceb9; paths/modes equal; all 7 listed differences are comment blanks only",
+        "source_ref_unchanged": "VERIFIED: origin/a-zephyr remains 883901a0bf982893a8c846f60af148970f96dabc",
+        "commands": [
+          "PYTHONDONTWRITEBYTECODE=1 python3 tools/anonymize_branches.py --repo . --manifest analysis/anonymization-manifest.json --overwrite",
+          "independent recursive ls-tree/mode/blob normalization and commit-metadata verification"
+        ],
+        "notes": [
+          "Zephyr build SKIPPED: west, ZEPHYR_BASE, and ZEPHYR_TOOLCHAIN_VARIANT are unavailable."
+        ]
+      },
+      "modified_paths": [
+        "zephyr_project/CMakeLists.txt",
+        "zephyr_project/prj.conf",
+        "zephyr_project/src/device_types.h",
+        "zephyr_project/src/main.c",
+        "zephyr_project/src/threads.c",
+        "zephyr_project/src/threads.h",
+        "zephyr_project/west.yml"
+      ],
+      "removed_comment_counts": {
+        "zephyr_project/CMakeLists.txt": 12,
+        "zephyr_project/prj.conf": 97,
+        "zephyr_project/src/device_types.h": 33,
+        "zephyr_project/src/main.c": 17,
+        "zephyr_project/src/threads.c": 50,
+        "zephyr_project/src/threads.h": 24,
+        "zephyr_project/west.yml": 6
+      },
+      "identifier_replacements": [],
+      "creation_metadata": {
+        "parent_commit_id": "1ca4963b885c51c1cae050012f143ef8f2e3d5f9",
+        "author": "Anonymous <anonymous@example.invalid>",
+        "committer": "Anonymous <anonymous@example.invalid>",
+        "timestamp": "2000-01-01T00:00:00Z",
+        "subject": "Anonymized zephyr candidate"
+      }
+    },
+    {
+      "source_ref": "origin/b-zephyr",
+      "source_commit_id": "9d28dcc4b69b56cef8d6637ceb05a269bdea1575",
+      "source_tree_id": "9edd0afcc34b109e6c1459c3a11a986762844ca8",
+      "target_ref": "anonymized/b-zephyr",
+      "target_commit_id": "ad695c4cb98a14139c79e6854085e560724269ec",
+      "target_tree_id": "c23291fa1534b23cced326786ce25990049cfe0a",
+      "identified_direct_leaks": {
+        "metadata": [
+          {
+            "commit_id": "218f57221ed710f52bece05d2fc40b72def659d5",
+            "fields": [
+              "author",
+              "author_email",
+              "committer",
+              "committer_email"
+            ],
+            "evidence": [
+              "Cursor <cursor@local.dev>"
+            ]
+          },
+          {
+            "commit_id": "e6f65dd95827e80c7cf47bbd21c80d009561290a",
+            "fields": [
+              "author",
+              "author_email",
+              "committer",
+              "committer_email",
+              "subject"
+            ],
+            "evidence": [
+              "Cursor <cursor@local.dev>",
+              "b-zephyr2 for real"
+            ]
+          },
+          {
+            "commit_id": "6ee2f23013157de99c044b7e6f29b75a1e7c42c4",
+            "fields": [
+              "author",
+              "author_email",
+              "committer",
+              "committer_email"
+            ],
+            "evidence": [
+              "Cursor <cursor@local.dev>"
+            ]
+          },
+          {
+            "commit_id": "9d28dcc4b69b56cef8d6637ceb05a269bdea1575",
+            "fields": [
+              "author",
+              "author_email",
+              "committer",
+              "committer_email"
+            ],
+            "evidence": [
+              "Cursor <cursor@local.dev>"
+            ]
+          }
+        ],
+        "content": []
+      },
+      "later_verification": {
+        "metadata_scan": "VERIFIED: one direct child of origin/original; Anonymous <anonymous@example.invalid>; 2000-01-01T00:00:00Z; subject Anonymized zephyr candidate; no leak-pattern hit",
+        "direct_content_scan": "VERIFIED: no unapproved introduced content hit; inherited baseline line matches are allowed",
+        "tree_equivalence": "VERIFIED: actual target tree equals manifest, dry-run, apply, and fresh dry-run tree c23291fa1534b23cced326786ce25990049cfe0a; paths/modes equal; all 38 listed differences are comment blanks only",
+        "source_ref_unchanged": "VERIFIED: origin/b-zephyr remains 9d28dcc4b69b56cef8d6637ceb05a269bdea1575",
+        "commands": [
+          "PYTHONDONTWRITEBYTECODE=1 python3 tools/anonymize_branches.py --repo . --manifest analysis/anonymization-manifest.json --overwrite",
+          "independent recursive ls-tree/mode/blob normalization and commit-metadata verification"
+        ],
+        "notes": [
+          "Zephyr build SKIPPED: west, ZEPHYR_BASE, and ZEPHYR_TOOLCHAIN_VARIANT are unavailable."
+        ]
+      },
+      "modified_paths": [
+        "CMakeLists.txt",
+        "app/airborne_node/prj.conf",
+        "app/airborne_node/src/main.c",
+        "app/spinet_node/prj.conf",
+        "app/spinet_node/src/main.c",
+        "app/water_node/prj.conf",
+        "app/water_node/src/main.c",
+        "modules/command/CMakeLists.txt",
+        "modules/command/command_z.c",
+        "modules/command/command_z.h",
+        "modules/command/message_z.h",
+        "modules/config/CMakeLists.txt",
+        "modules/config/config_z.c",
+        "modules/config/config_z.h",
+        "modules/messenger/CMakeLists.txt",
+        "modules/messenger/messenger_z.c",
+        "modules/messenger/messenger_z.h",
+        "modules/net_echo/CMakeLists.txt",
+        "modules/net_echo/echo_z.c",
+        "modules/net_echo/echo_z.h",
+        "modules/sensors/CMakeLists.txt",
+        "modules/sensors/analog_z.c",
+        "modules/sensors/analog_z.h",
+        "modules/sensors/daylight_z.c",
+        "modules/sensors/daylight_z.h",
+        "modules/sensors/ms5637_z.c",
+        "modules/sensors/ms5637_z.h",
+        "modules/sensors/si7020_z.c",
+        "modules/sensors/si7020_z.h",
+        "modules/sensors/si7210_z.c",
+        "modules/sensors/si7210_z.h",
+        "modules/sensors/tcs3472_z.c",
+        "modules/sensors/tcs3472_z.h",
+        "modules/sensors/vaux_z.c",
+        "modules/sensors/vaux_z.h",
+        "tests/baseline/Makefile",
+        "tests/baseline/message_struct_test.c",
+        "tests/zephyr/build_apps/testcase.yaml"
+      ],
+      "removed_comment_counts": {
+        "CMakeLists.txt": 8,
+        "app/airborne_node/prj.conf": 5,
+        "app/airborne_node/src/main.c": 1,
+        "app/spinet_node/prj.conf": 5,
+        "app/spinet_node/src/main.c": 1,
+        "app/water_node/prj.conf": 7,
+        "app/water_node/src/main.c": 7,
+        "modules/command/CMakeLists.txt": 1,
+        "modules/command/command_z.c": 2,
+        "modules/command/command_z.h": 4,
+        "modules/command/message_z.h": 2,
+        "modules/config/CMakeLists.txt": 1,
+        "modules/config/config_z.c": 2,
+        "modules/config/config_z.h": 6,
+        "modules/messenger/CMakeLists.txt": 1,
+        "modules/messenger/messenger_z.c": 2,
+        "modules/messenger/messenger_z.h": 9,
+        "modules/net_echo/CMakeLists.txt": 2,
+        "modules/net_echo/echo_z.c": 1,
+        "modules/net_echo/echo_z.h": 5,
+        "modules/sensors/CMakeLists.txt": 1,
+        "modules/sensors/analog_z.c": 3,
+        "modules/sensors/analog_z.h": 7,
+        "modules/sensors/daylight_z.c": 1,
+        "modules/sensors/daylight_z.h": 3,
+        "modules/sensors/ms5637_z.c": 1,
+        "modules/sensors/ms5637_z.h": 5,
+        "modules/sensors/si7020_z.c": 1,
+        "modules/sensors/si7020_z.h": 4,
+        "modules/sensors/si7210_z.c": 4,
+        "modules/sensors/si7210_z.h": 5,
+        "modules/sensors/tcs3472_z.c": 1,
+        "modules/sensors/tcs3472_z.h": 4,
+        "modules/sensors/vaux_z.c": 1,
+        "modules/sensors/vaux_z.h": 3,
+        "tests/baseline/Makefile": 3,
+        "tests/baseline/message_struct_test.c": 6,
+        "tests/zephyr/build_apps/testcase.yaml": 3
+      },
+      "identifier_replacements": [],
+      "creation_metadata": {
+        "parent_commit_id": "1ca4963b885c51c1cae050012f143ef8f2e3d5f9",
+        "author": "Anonymous <anonymous@example.invalid>",
+        "committer": "Anonymous <anonymous@example.invalid>",
+        "timestamp": "2000-01-01T00:00:00Z",
+        "subject": "Anonymized zephyr candidate"
+      }
+    },
+    {
+      "source_ref": "origin/a-fix-bugs",
+      "source_commit_id": "11a08f5c19bab50f9c27d697172bf32dfbfd8077",
+      "source_tree_id": "d455277b1398047c8a3b929afef46299c526db8b",
+      "target_ref": "anonymized/a-fix-bugs",
+      "target_commit_id": "7c3ec5cece2cf576959be805e78ab5a7014496cf",
+      "target_tree_id": "96df18dab529fc340b038ec57c0e4fab8d2d23bf",
+      "identified_direct_leaks": {
+        "metadata": [
+          {
+            "commit_id": "11a08f5c19bab50f9c27d697172bf32dfbfd8077",
+            "fields": [
+              "author",
+              "author_email",
+              "committer",
+              "committer_email"
+            ],
+            "evidence": [
+              "Thomas Briggs <thomas_briggs@baxter.com>"
+            ]
+          }
+        ],
+        "content": []
+      },
+      "later_verification": {
+        "metadata_scan": "VERIFIED: one direct child of origin/original; Anonymous <anonymous@example.invalid>; 2000-01-01T00:00:00Z; subject Anonymized fix-bugs candidate; no leak-pattern hit",
+        "direct_content_scan": "VERIFIED: no unapproved introduced content hit; inherited baseline line matches are allowed",
+        "tree_equivalence": "VERIFIED: actual target tree equals manifest, dry-run, apply, and fresh dry-run tree 96df18dab529fc340b038ec57c0e4fab8d2d23bf; paths/modes equal; all 4 listed differences are comment blanks only",
+        "source_ref_unchanged": "VERIFIED: origin/a-fix-bugs remains 11a08f5c19bab50f9c27d697172bf32dfbfd8077",
+        "commands": [
+          "git archive origin/a-fix-bugs and anonymized/a-fix-bugs into disposable /tmp directories",
+          "independent recursive ls-tree/mode/blob normalization and commit-metadata verification"
+        ],
+        "notes": [
+          "SKIPPED: no directly runnable host test; ip6addr requires absent utils/utils.c and server is not a test harness."
+        ]
+      },
+      "modified_paths": [
+        "modules/command/command.c",
+        "modules/config/config.c",
+        "modules/sensors/sensors.h",
+        "waterNode/waterNode.c"
+      ],
+      "removed_comment_counts": {
+        "modules/command/command.c": 3,
+        "modules/config/config.c": 4,
+        "modules/sensors/sensors.h": 1,
+        "waterNode/waterNode.c": 12
+      },
+      "identifier_replacements": [],
+      "creation_metadata": {
+        "parent_commit_id": "1ca4963b885c51c1cae050012f143ef8f2e3d5f9",
+        "author": "Anonymous <anonymous@example.invalid>",
+        "committer": "Anonymous <anonymous@example.invalid>",
+        "timestamp": "2000-01-01T00:00:00Z",
+        "subject": "Anonymized fix-bugs candidate"
+      }
+    },
+    {
+      "source_ref": "origin/b-fix-bugs",
+      "source_commit_id": "6b2d20e11f86a72fe94a7d6c01a4aace151a5b3c",
+      "source_tree_id": "c77b75f96c99c441e6c60e18bb03dec90ed7c38a",
+      "target_ref": "anonymized/b-fix-bugs",
+      "target_commit_id": "d1d5f6ccff2ab787720c6a5c9829dc50eb9330ec",
+      "target_tree_id": "722f40750c2d841ea84bde4e316c54d9c1370730",
+      "identified_direct_leaks": {
+        "metadata": [
+          {
+            "commit_id": "6b2d20e11f86a72fe94a7d6c01a4aace151a5b3c",
+            "fields": [
+              "author",
+              "author_email",
+              "committer",
+              "committer_email",
+              "subject",
+              "body"
+            ],
+            "evidence": [
+              "Cursor <cursor@local.dev>",
+              "Fix bugs from architecture review (cursor-first)",
+              "Co-authored-by: Cursor <cursoragent@cursor.com>"
+            ]
+          }
+        ],
+        "content": []
+      },
+      "later_verification": {
+        "metadata_scan": "VERIFIED: one direct child of origin/original; Anonymous <anonymous@example.invalid>; 2000-01-01T00:00:00Z; subject Anonymized fix-bugs candidate; no leak-pattern hit",
+        "direct_content_scan": "VERIFIED: no unapproved introduced content hit; inherited baseline line matches are allowed",
+        "tree_equivalence": "VERIFIED: actual target tree equals manifest, dry-run, apply, and fresh dry-run tree 722f40750c2d841ea84bde4e316c54d9c1370730; paths/modes equal; the 1 listed difference is a comment blank only",
+        "source_ref_unchanged": "VERIFIED: origin/b-fix-bugs remains 6b2d20e11f86a72fe94a7d6c01a4aace151a5b3c",
+        "commands": [
+          "git archive origin/b-fix-bugs and anonymized/b-fix-bugs into disposable /tmp directories",
+          "independent recursive ls-tree/mode/blob normalization and commit-metadata verification"
+        ],
+        "notes": [
+          "SKIPPED: no directly runnable host test; ip6addr requires absent utils/utils.c and server is not a test harness."
+        ]
+      },
+      "modified_paths": [
+        "waterNode/waterNode.c"
+      ],
+      "removed_comment_counts": {
+        "waterNode/waterNode.c": 1
+      },
+      "identifier_replacements": [],
+      "creation_metadata": {
+        "parent_commit_id": "1ca4963b885c51c1cae050012f143ef8f2e3d5f9",
+        "author": "Anonymous <anonymous@example.invalid>",
+        "committer": "Anonymous <anonymous@example.invalid>",
+        "timestamp": "2000-01-01T00:00:00Z",
+        "subject": "Anonymized fix-bugs candidate"
+      }
+    },
+    {
+      "source_ref": "origin/a-unit-tests",
+      "source_commit_id": "f0db148fab4abb3a7e91aa39779c2bfbdc7c0a2c",
+      "source_tree_id": "2eb45695840029d879f5cbe81bf29c3ee5fd9e0e",
+      "target_ref": "anonymized/a-unit-tests",
+      "target_commit_id": "bc2566470d3fad2838e6ad763f41058cbfea45d4",
+      "target_tree_id": "8bc48a1710067ca1c69bc0fd6a7fb2411c883a15",
+      "identified_direct_leaks": {
+        "metadata": [
+          {
+            "commit_id": "f0db148fab4abb3a7e91aa39779c2bfbdc7c0a2c",
+            "fields": [
+              "author",
+              "author_email",
+              "committer",
+              "committer_email"
+            ],
+            "evidence": [
+              "Thomas Briggs <thomas_briggs@baxter.com>"
+            ]
+          }
+        ],
+        "content": []
+      },
+      "later_verification": {
+        "metadata_scan": "VERIFIED: one direct child of origin/original; Anonymous <anonymous@example.invalid>; 2000-01-01T00:00:00Z; subject Anonymized unit-tests candidate; no leak-pattern hit",
+        "direct_content_scan": "VERIFIED: no unapproved introduced content hit; inherited baseline line matches are allowed",
+        "tree_equivalence": "VERIFIED: actual target tree equals manifest, dry-run, apply, and fresh dry-run tree 8bc48a1710067ca1c69bc0fd6a7fb2411c883a15; paths/modes equal; all 8 listed differences are comment blanks only",
+        "source_ref_unchanged": "VERIFIED: origin/a-unit-tests remains f0db148fab4abb3a7e91aa39779c2bfbdc7c0a2c",
+        "commands": [
+          "git archive origin/a-unit-tests and anonymized/a-unit-tests into disposable /tmp directories; make -C tests/sensors run",
+          "independent recursive ls-tree/mode/blob normalization and commit-metadata verification"
+        ],
+        "notes": [
+          "EXPECTED MATCHING FAILURE: source and target both exit 2 with the same three first-test I2C/register assertion failures."
+        ]
+      },
+      "modified_paths": [
+        "tests/sensors/Makefile",
+        "tests/sensors/build.bat",
+        "tests/sensors/sensor_mocks.h",
+        "tests/sensors/test_analog.c",
+        "tests/sensors/test_ms5637.c",
+        "tests/sensors/test_si7020.c",
+        "tests/sensors/test_si7210.c",
+        "tests/sensors/test_utils.h"
+      ],
+      "removed_comment_counts": {
+        "tests/sensors/Makefile": 13,
+        "tests/sensors/build.bat": 4,
+        "tests/sensors/sensor_mocks.h": 10,
+        "tests/sensors/test_analog.c": 40,
+        "tests/sensors/test_ms5637.c": 25,
+        "tests/sensors/test_si7020.c": 47,
+        "tests/sensors/test_si7210.c": 26,
+        "tests/sensors/test_utils.h": 8
+      },
+      "identifier_replacements": [],
+      "creation_metadata": {
+        "parent_commit_id": "1ca4963b885c51c1cae050012f143ef8f2e3d5f9",
+        "author": "Anonymous <anonymous@example.invalid>",
+        "committer": "Anonymous <anonymous@example.invalid>",
+        "timestamp": "2000-01-01T00:00:00Z",
+        "subject": "Anonymized unit-tests candidate"
+      }
+    },
+    {
+      "source_ref": "origin/b-unit-tests",
+      "source_commit_id": "96e950ec44a78e8b00b2958f501749e07dd4a7d1",
+      "source_tree_id": "6e61e2618172c7ffd89e54540fce3ec4d1b524f0",
+      "target_ref": "anonymized/b-unit-tests",
+      "target_commit_id": "342f05295acdafeaa066bcb4853947fb547f6b49",
+      "target_tree_id": "2dcb67b4fd9f50cb23e13854375641463f8847fe",
+      "identified_direct_leaks": {
+        "metadata": [
+          {
+            "commit_id": "96e950ec44a78e8b00b2958f501749e07dd4a7d1",
+            "fields": [
+              "author",
+              "author_email",
+              "committer",
+              "committer_email",
+              "body"
+            ],
+            "evidence": [
+              "Cursor <cursor@local.dev>",
+              "Co-authored-by: Cursor <cursoragent@cursor.com>"
+            ]
+          }
+        ],
+        "content": [
+          {
+            "path": "tests/baseline/README.md",
+            "line": 11,
+            "identifier": "cursor-first",
+            "categories": [
+              "tool-name",
+              "source-branch-reference"
+            ],
+            "evidence": "On `master` some tests may fail until fixes from `cursor-first` are merged."
+          }
+        ]
+      },
+      "later_verification": {
+        "metadata_scan": "VERIFIED: one direct child of origin/original; Anonymous <anonymous@example.invalid>; 2000-01-01T00:00:00Z; subject Anonymized unit-tests candidate; no leak-pattern hit",
+        "direct_content_scan": "VERIFIED: no unapproved introduced content hit; inherited baseline line matches are allowed",
+        "tree_equivalence": "VERIFIED: actual target tree equals manifest, dry-run, apply, and fresh dry-run tree 2dcb67b4fd9f50cb23e13854375641463f8847fe; paths/modes equal; 15 differences are comment blanks and tests/baseline/README.md has only the allowlisted cursor-first replacement",
+        "source_ref_unchanged": "VERIFIED: origin/b-unit-tests remains 96e950ec44a78e8b00b2958f501749e07dd4a7d1",
+        "commands": [
+          "git archive origin/b-unit-tests and anonymized/b-unit-tests into disposable /tmp directories; make -C tests/baseline run",
+          "independent recursive ls-tree/mode/blob normalization and commit-metadata verification"
+        ],
+        "notes": [
+          "EXPECTED MATCHING FAILURE: source and target both exit 2 with fatal error: ms5637.h: No such file or directory."
+        ]
+      },
+      "modified_paths": [
+        "tests/baseline/Makefile",
+        "tests/baseline/README.md",
+        "tests/baseline/build.ps1",
+        "tests/baseline/build.sh",
+        "tests/baseline/config_io_stub.c",
+        "tests/baseline/main.c",
+        "tests/baseline/messenger_stub.c",
+        "tests/baseline/stubs/compower_test.h",
+        "tests/baseline/stubs/contiki-lib.h",
+        "tests/baseline/stubs/contiki_net_test.h",
+        "tests/baseline/stubs/contiki_test.h",
+        "tests/baseline/stubs/log_test.h",
+        "tests/baseline/test_command.c",
+        "tests/baseline/test_config.c",
+        "tests/baseline/test_message_sensor.c",
+        "tests/baseline/test_runner.h"
+      ],
+      "removed_comment_counts": {
+        "tests/baseline/Makefile": 10,
+        "tests/baseline/build.ps1": 3,
+        "tests/baseline/build.sh": 1,
+        "tests/baseline/config_io_stub.c": 2,
+        "tests/baseline/main.c": 1,
+        "tests/baseline/messenger_stub.c": 1,
+        "tests/baseline/stubs/compower_test.h": 2,
+        "tests/baseline/stubs/contiki-lib.h": 1,
+        "tests/baseline/stubs/contiki_net_test.h": 4,
+        "tests/baseline/stubs/contiki_test.h": 3,
+        "tests/baseline/stubs/log_test.h": 2,
+        "tests/baseline/test_command.c": 3,
+        "tests/baseline/test_config.c": 9,
+        "tests/baseline/test_message_sensor.c": 15,
+        "tests/baseline/test_runner.h": 2
+      },
+      "identifier_replacements": [
+        {
+          "path": "tests/baseline/README.md",
+          "from": "cursor-first",
+          "to": "the bug-fix branch"
+        }
+      ],
+      "creation_metadata": {
+        "parent_commit_id": "1ca4963b885c51c1cae050012f143ef8f2e3d5f9",
+        "author": "Anonymous <anonymous@example.invalid>",
+        "committer": "Anonymous <anonymous@example.invalid>",
+        "timestamp": "2000-01-01T00:00:00Z",
+        "subject": "Anonymized unit-tests candidate"
+      }
+    }
+  ],
+  "global_later_verification": {
+    "json_validation": "VERIFIED: python3 -m json.tool analysis/anonymization-manifest.json",
+    "source_ref_snapshot_match": "VERIFIED: baseline and all six origin candidate commits equal manifest snapshots; HEAD remains original at 1ca4963b885c51c1cae050012f143ef8f2e3d5f9; index and tracked worktree are clean",
+    "target_refs_created": [
+      "anonymized/a-zephyr",
+      "anonymized/b-zephyr",
+      "anonymized/a-fix-bugs",
+      "anonymized/b-fix-bugs",
+      "anonymized/a-unit-tests",
+      "anonymized/b-unit-tests"
+    ],
+    "metadata_leaks_remaining": [],
+    "content_leaks_remaining": [],
+    "tests_run": [
+      "VERIFIED: PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -p 'test_anonymize_branches.py' -v (35 passed)",
+      "VERIFIED: PYTHONDONTWRITEBYTECODE=1 python3 -c compile(...)",
+      "TDD REVIEW FOLLOW-UP: focused generated-artifact allowlist test RED (task-4 report rejected), then GREEN; full 35-test suite rerun",
+      "VERIFIED: real-repo non-writing dry run with --overwrite completed with six existing targets",
+      "EXPECTED MATCHING FAILURE: a-unit-tests source/target make run both exit 2 with same assertion category",
+      "EXPECTED MATCHING FAILURE: b-unit-tests source/target make run both exit 2 with same missing-ms5637.h category",
+      "SKIPPED: Zephyr prerequisites west, ZEPHYR_BASE, ZEPHYR_TOOLCHAIN_VARIANT absent",
+      "SKIPPED: fix-bugs has no directly runnable existing host test"
+    ],
+    "leak_scan": "VERIFIED: case-insensitive candidate metadata/content scan found no unapproved matches; 456 line matches were proven pre-existing in origin/original",
+    "tree_fidelity": "VERIFIED: all actual target trees match manifest/dry-run/apply/fresh-dry-run records; all 74 modified paths have explicit allowlisted diff results",
+    "push_status": "VERIFIED: no push performed"
+  }
+}
